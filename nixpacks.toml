@@ -1,0 +1,23 @@
+# =========================================================
+# Nixpacks configuration for Zusic Discord bot on Railway
+# https://nixpacks.com/docs/configuration/file
+# =========================================================
+
+# Use Node.js 20 LTS
+[phases.setup]
+nixPkgs = ["nodejs_20", "ffmpeg-full"]
+
+aptPkgs = ["ffmpeg", "python3", "make", "g++"]
+
+[phases.install]
+cmds = ["npm ci --omit=dev || npm install --omit=dev"]
+
+[phases.build]
+cmds = ["echo 'No build step needed for Zusic'"]
+
+[start]
+cmd = "node src/index.js"
+
+# Railway healthcheck - bot exposes no port but we can use process check
+[variables]
+NODE_ENV = "production"
